@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>벙커 제로: 추방자들 | 이머시브 추리극</title>
+  <meta name="description" content="산소가 바닥나는 벙커, 외부인 4명 중 1명을 추방해야 합니다. 모의투표로 먼저 한 표를 던져 보세요. 부천아트벙커B39 소각동.">
+  <meta name="theme-color" content="#0f100e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="벙커 제로: 추방자들">
+  <meta property="og:description" content="우리는 진실을 찾고 있는가, 아니면 추방할 사람을 찾고 있는가? 모의투표로 먼저 한 표를 던져 보세요.">
+  <meta property="og:url" content="https://snowater121.github.io/bunker-zero/">
+  <meta property="og:image" content="https://snowater121.github.io/bunker-zero/images/og.jpg">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="images/kv-portrait.jpg" media="(max-width: 760px)">
+  <link rel="preload" as="image" href="images/kv-landscape.jpg" media="(min-width: 761px)">
+  <link rel="stylesheet" href="fonts.css?v=1">
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="bar" id="top">
+    <a class="bar__name" href="#top"><img src="images/title-en.png" width="465" height="56" alt="벙커 제로"></a>
+    <nav class="bar__nav" aria-label="주요 메뉴">
+      <a href="#briefing">브리핑</a>
+      <a href="#suspects">용의자</a>
+      <a href="#vote">모의투표</a>
+      <a href="#how">관람 방식</a>
+      <a href="#info">공연 정보</a>
+      <a href="#guide">관람 안내</a>
+    </nav>
+    <p class="bar__o2">
+      <span class="bar__o2-label">산소 잔여량</span>
+      <span class="num"><span data-o2>19.3</span>%</span>
+    </p>
+    <button class="btn btn--danger btn--sm bar__book" type="button" data-book="header">예매하기</button>
+    <div class="bar__gauge" aria-hidden="true"><i data-o2-bar></i></div>
+  </header>
+
+  <main id="main">
+
+    <!-- 1. 히어로 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <picture class="hero__img">
+        <source media="(max-width: 760px)" srcset="images/kv-portrait.jpg">
+        <img src="images/kv-landscape.jpg" width="1672" height="941" alt="어두운 벙커 안, 여러 손이 한 사람을 향해 손가락질하고 그 사람은 두 손바닥을 들어 막고 있다. 아래쪽 손에 들린 투표 리모컨에 빨간 불이 켜져 있다.">
+      </picture>
+      <div class="hero__text">
+        <img class="hero__en" src="images/title-en.png" width="465" height="56" alt="" aria-hidden="true">
+        <h1 class="hero__title" id="hero-title"><img src="images/title-ko.png" width="552" height="98" alt="벙커 제로"><span class="sr">: </span><span class="hero__sub">추방자들</span></h1>
+        <p class="hero__msg" data-fill="message"></p>
+        <dl class="hero__facts">
+          <div><dt>장르</dt><dd data-fill="genre"></dd></div>
+          <div><dt>장소</dt><dd data-fill="info.venue"></dd></div>
+          <div><dt>기간</dt><dd data-fill="info.period"></dd></div>
+        </dl>
+      </div>
+      <div class="hero__cta" data-hero-cta>
+        <a class="btn btn--line" href="#briefing">상황 브리핑 보기</a>
+        <button class="btn btn--danger" type="button" data-book="hero">예매하기</button>
+      </div>
+    </section>
+
+    <!-- 2. 상황 브리핑 -->
+    <section class="sec brief" id="briefing" aria-labelledby="briefing-title">
+      <div class="wrap brief__lead">
+        <h2 id="briefing-title">DAY 07,<br>산소 코어가 파손됐습니다</h2>
+        <div class="brief__world">
+          <p>2055년, 지상은 더 이상 숨 쉴 수 있는 곳이 아닙니다.</p>
+          <p>살아남은 사람들은 옛 소각장 지하의 벙커 제로로 모였습니다.</p>
+          <p>그리고 일주일 전, 외부인 네 명이 벙커의 문을 두드렸습니다.</p>
+        </div>
+      </div>
+
+      <div class="reel" id="reel" data-reel>
+        <div class="reel__track" tabindex="0" role="group" aria-label="일주일의 기록, 좌우로 넘겨 보기">
+          <article class="reel__slide">
+            <img src="images/room-4.jpg" width="1200" height="675" loading="lazy" alt="천으로 칸을 나눈 임시 거주구역">
+            <div class="reel__cap"><span class="num">DAY 01</span><p>외부인 4명이 벙커에 들어옵니다.</p></div>
+          </article>
+          <article class="reel__slide">
+            <img src="images/room-1.jpg" width="1200" height="675" loading="lazy" alt="철제 침대가 놓인 긴급 의료실">
+            <div class="reel__cap"><span class="num">DAY 03</span><p>주민들 사이에 원인 모를 증상이 퍼집니다.</p></div>
+          </article>
+          <article class="reel__slide">
+            <img src="images/room-2.jpg" width="1200" height="675" loading="lazy" alt="선반이 거의 빈 배급창고">
+            <div class="reel__cap"><span class="num">DAY 05</span><p>약속된 식량 출정이 다시 미뤄집니다.</p></div>
+          </article>
+          <article class="reel__slide reel__slide--cctv">
+            <img src="images/teaser-poster.jpg" width="1600" height="900" loading="lazy" alt="천장 감시 카메라로 내려다본 산소 공급실. 가운데 설비에서 연기가 퍼지고, 문 앞에 주민들이 몰려와 서 있다.">
+            <span class="reel__tag reel__tag--tl num">CAM 03 산소 공급실</span>
+            <span class="reel__tag reel__tag--tr num"><i></i>REC</span>
+            <div class="reel__cap"><span class="num">DAY 07 04:12:38</span><p>산소 코어가 파손됩니다. 남은 산소는 19.3%입니다.</p></div>
+          </article>
+        </div>
+        <div class="wrap reel__ctrl">
+          <p class="reel__count num" aria-live="polite"><span data-reel-now>1</span> / 4</p>
+          <div class="reel__btns">
+            <button class="reel__btn" type="button" data-reel-prev aria-label="이전 기록">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+            <button class="reel__btn" type="button" data-reel-next aria-label="다음 기록">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap brief__next">
+        <p>관제실은 이 일을 사고로 보지 않습니다. 외부인 네 명 가운데 한 명을 추방합니다.</p>
+        <a class="btn btn--line" href="#suspects">용의자 기록 보기</a>
+      </div>
+    </section>
+
+    <!-- 3. 용의자 기록 -->
+    <section class="sec sec--file" id="suspects" aria-labelledby="suspects-title">
+      <div class="wrap">
+        <h2 class="sr" id="suspects-title">외부인 4명의 기록</h2>
+        <div class="file" id="file" data-file></div>
+      </div>
+    </section>
+
+    <!-- 4. 모의투표 -->
+    <section class="sec sec--vote" id="vote" aria-labelledby="vote-title">
+      <div class="wrap">
+        <h2 id="vote-title">누구를 추방하시겠습니까</h2>
+        <div class="term" data-vote></div>
+        <noscript><p class="sec__note">모의투표는 자바스크립트를 켜야 이용할 수 있습니다.</p></noscript>
+      </div>
+    </section>
+
+    <!-- 5. 관람 방식 -->
+    <section class="sec sec--how" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">150분 동안 벌어지는 일</h2>
+        <p class="sec__note">좌석이 없습니다. 관객 100명이 25명씩 네 그룹으로 나뉘어 벙커를 걸어 다니며 단서를 찾습니다.</p>
+
+        <ol class="route">
+          <li>
+            <h3>입소</h3>
+            <p>방역 게이트를 지나 벙커 시민이 됩니다. 관람 키트로 벙커 시민증, 산소 팔찌, 투표 리모컨, 단서 수첩을 받습니다.</p>
+          </li>
+          <li>
+            <h3>네 개 공간 탐색</h3>
+            <p>그룹마다 다른 순서로 네 공간을 돌며 용의자를 만나고 단서를 모읍니다.</p>
+            <ul class="rooms" data-rooms aria-label="네 개의 탐색 공간"></ul>
+          </li>
+          <li>
+            <h3>중간 집결</h3>
+            <p>모든 그룹이 한곳에 모여 각자 본 것을 맞춰 봅니다. 서로 다른 것을 봤다는 사실을 여기서 알게 됩니다.</p>
+          </li>
+          <li>
+            <h3>최종 투표</h3>
+            <p>투표 리모컨으로 추방할 한 명을 고릅니다. 한 번 던진 표는 되돌릴 수 없습니다.</p>
+          </li>
+          <li>
+            <h3>결말</h3>
+            <p>결말은 다섯 개이고, 그날 관객의 표가 그중 하나를 엽니다.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. 공간 이야기 -->
+    <section class="sec sec--place" id="place" aria-labelledby="place-title">
+      <div class="wrap">
+        <h2 id="place-title">소각장이 벙커가 되기까지</h2>
+        <ol class="years">
+          <li><span class="num">1995</span><p>부천 삼정동에 쓰레기 소각장이 가동을 시작합니다.</p></li>
+          <li><span class="num">2010</span><p>소각장이 가동을 멈춥니다. 거대한 벙커와 굴뚝만 남습니다.</p></li>
+          <li><span class="num">2018</span><p>문화재생을 거쳐 부천아트벙커B39로 다시 문을 엽니다.</p></li>
+          <li class="is-fiction"><span class="num">2055</span><p>이 공연에서 같은 건물은 마지막 생존자들의 벙커 제로가 됩니다.</p></li>
+        </ol>
+        <p class="place__why">쓰레기를 태워 없애던 곳에서, 이번에는 사람을 내보낼지 묻습니다. 공연은 소각동 전체를 무대로 씁니다.</p>
+      </div>
+    </section>
+
+    <!-- 7, 8. 공연 정보와 티켓 -->
+    <section class="sec sec--info" id="info" aria-labelledby="info-title">
+      <div class="wrap">
+        <div class="sheet sheet--notice">
+          <div class="sheet__col">
+            <h2 id="info-title">공연 정보</h2>
+            <dl class="facts" data-facts></dl>
+            <p class="sheet__act" data-map></p>
+          </div>
+          <div class="sheet__part" id="ticket">
+            <h3>티켓</h3>
+            <div data-ticket></div>
+            <p class="sheet__act"><button class="btn btn--danger" type="button" data-book="ticket">예매하기</button></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. 관람 안내 -->
+    <section class="sec sec--guide" id="guide" aria-labelledby="guide-title">
+      <div class="wrap guide">
+        <h2 id="guide-title">가기 전에 알아둘 것</h2>
+        <div class="faq" data-faq></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. 푸터 -->
+  <footer class="foot">
+    <div class="wrap">
+      <p class="foot__name"><img src="images/title-ko.png" width="552" height="98" alt="벙커 제로"><span>추방자들</span></p>
+      <p class="foot__notice">본 사이트는 수업용 가상 기획입니다. 실제 공연과 예매는 진행되지 않으며, 표시된 투표 수치는 시연용 예시입니다.</p>
+    </div>
+  </footer>
+
+  <!-- 모바일 하단 고정 버튼 -->
+  <div class="dock">
+    <a class="btn btn--line" href="#vote" data-vote-start="dock">투표하기</a>
+    <button class="btn btn--danger" type="button" data-book="dock">예매하기</button>
+  </div>
+
+  <!-- 예매 안내 (시연용) -->
+  <dialog class="modal" id="book-modal" aria-labelledby="book-title">
+    <h2 id="book-title">시연용 화면입니다</h2>
+    <p>실제 예매는 이루어지지 않습니다.</p>
+    <p class="modal__sub">가격과 예매처는 확정되면 이 자리에서 안내합니다.</p>
+    <form method="dialog"><button class="btn btn--line" type="submit">닫기</button></form>
+  </dialog>
+
+  <script src="data.js?v=4"></script>
+  <script src="script.js?v=4"></script>
+</body>
+</html>

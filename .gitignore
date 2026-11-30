@@ -1,0 +1,10 @@
+# 원본 이미지 (사이트는 images/ 의 변환본을 씁니다)
+/*.png
+
+# 기획 문서와 작업 기록
+PRODUCT.md
+DESIGN.md
+.impeccable/
+tools/
+
+.DS_Store
