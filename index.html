@@ -17,7 +17,7 @@
   <link rel="preload" as="image" href="images/kv-portrait.jpg" media="(max-width: 760px)">
   <link rel="preload" as="image" href="images/kv-landscape.jpg" media="(min-width: 761px)">
   <link rel="stylesheet" href="fonts.css?v=1">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -86,24 +86,24 @@
       </div>
 
       <div class="reel" id="reel" data-reel>
-        <div class="reel__track" tabindex="0" role="group" aria-label="일주일의 기록, 좌우로 넘겨 보기">
-          <article class="reel__slide">
-            <img src="images/room-4.jpg" width="1200" height="675" loading="lazy" alt="천으로 칸을 나눈 임시 거주구역">
-            <div class="reel__cap"><span class="num">DAY 01</span><p>외부인 4명이 벙커에 들어옵니다.</p></div>
-          </article>
-          <article class="reel__slide">
-            <img src="images/room-1.jpg" width="1200" height="675" loading="lazy" alt="철제 침대가 놓인 긴급 의료실">
-            <div class="reel__cap"><span class="num">DAY 03</span><p>주민들 사이에 원인 모를 증상이 퍼집니다.</p></div>
-          </article>
-          <article class="reel__slide">
-            <img src="images/room-2.jpg" width="1200" height="675" loading="lazy" alt="선반이 거의 빈 배급창고">
-            <div class="reel__cap"><span class="num">DAY 05</span><p>약속된 식량 출정이 다시 미뤄집니다.</p></div>
-          </article>
+        <div class="reel__track" tabindex="0" role="group" aria-label="사고 당일의 기록, 좌우로 넘겨 보기">
           <article class="reel__slide reel__slide--cctv">
             <img src="images/teaser-poster.jpg" width="1600" height="900" loading="lazy" alt="천장 감시 카메라로 내려다본 산소 공급실. 가운데 설비에서 연기가 퍼지고, 문 앞에 주민들이 몰려와 서 있다.">
             <span class="reel__tag reel__tag--tl num">CAM 03 산소 공급실</span>
             <span class="reel__tag reel__tag--tr num"><i></i>REC</span>
-            <div class="reel__cap"><span class="num">DAY 07 04:12:38</span><p>산소 코어가 파손됩니다. 남은 산소는 19.3%입니다.</p></div>
+            <div class="reel__cap"><span class="num">DAY 07 04:12</span><p>산소 코어가 파손됩니다. 남은 산소는 19.3%입니다.</p></div>
+          </article>
+          <article class="reel__slide">
+            <img src="images/room-1.jpg" width="1200" height="675" loading="lazy" alt="철제 침대가 놓인 긴급 의료실">
+            <div class="reel__cap"><span class="num">DAY 07 04:30</span><p>벙커 전체에 경보가 울립니다. 누가 그랬는지 아는 사람은 없습니다.</p></div>
+          </article>
+          <article class="reel__slide">
+            <img src="images/room-2.jpg" width="1200" height="675" loading="lazy" alt="선반이 거의 빈 배급창고">
+            <div class="reel__cap"><span class="num">DAY 07 05:10</span><p>의심은 일주일 전에 들어온 외부인 네 명에게 향합니다.</p></div>
+          </article>
+          <article class="reel__slide">
+            <img src="images/room-4.jpg" width="1200" height="675" loading="lazy" alt="천으로 칸을 나눈 임시 거주구역">
+            <div class="reel__cap"><span class="num">DAY 07 06:00</span><p>관제실이 추방 투표를 소집합니다.</p></div>
           </article>
         </div>
         <div class="wrap reel__ctrl">
@@ -160,7 +160,7 @@
           </li>
           <li>
             <h3>중간 집결</h3>
-            <p>모든 그룹이 한곳에 모여 각자 본 것을 맞춰 봅니다. 서로 다른 것을 봤다는 사실을 여기서 알게 됩니다.</p>
+            <p>모든 그룹이 한곳에 모여 각자 보고 들은 것을 나눕니다.</p>
           </li>
           <li>
             <h3>최종 투표</h3>
@@ -168,7 +168,7 @@
           </li>
           <li>
             <h3>결말</h3>
-            <p>결말은 다섯 개이고, 그날 관객의 표가 그중 하나를 엽니다.</p>
+            <p>결말은 하나가 아닙니다. 그날 관객의 표가 결말을 정합니다.</p>
           </li>
         </ol>
       </div>
@@ -237,7 +237,7 @@
     <form method="dialog"><button class="btn btn--line" type="submit">닫기</button></form>
   </dialog>
 
-  <script src="data.js?v=6"></script>
-  <script src="script.js?v=8"></script>
+  <script src="data.js?v=7"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>

@@ -444,7 +444,7 @@
         var s = byId(st.room) || S.suspects[0];
         var done = roomsDone();
         var ready = done >= 2;
-        var TYPE = { clue: "공개 단서", rumor: "주민 소문", note: "관찰" };
+        var TYPE = { sealed: "봉인된 증거물", clue: "공개 단서", rumor: "주민 소문", note: "관찰" };
         var sel = null;
         if (st.sel && st.sel.indexOf(s.id + ":") === 0) sel = s.spots[+st.sel.split(":")[1]];
 
@@ -475,14 +475,16 @@
           '<div class="finding" role="status">' + (sel
             ? '<p class="finding__type">' + TYPE[sel.type] + (sel.type === "rumor" ? '<span class="tag-unverified">미확인 정보</span>' : "") + "</p>" +
               "<p><b>" + esc(sel.label) + "</b></p>" +
-              (sel.image ? '<img class="finding__img" src="' + esc(sel.image) + '" width="960" height="720" alt="' + esc(sel.label) + ' 가까이 본 모습">' : "") +
+              (sel.image ? (sel.type === "sealed"
+                ? '<p class="finding__seal"><img class="finding__img" src="' + esc(sel.image) + '" width="960" height="720" alt="흐리게 가려진 증거물"><span aria-hidden="true">봉인</span></p>'
+                : '<img class="finding__img" src="' + esc(sel.image) + '" width="960" height="720" alt="' + esc(sel.label) + ' 가까이 본 모습">') : "") +
               "<p>" + esc(sel.text) + "</p>"
             : '<p class="finding__empty">' + esc(s.room) + "입니다. 표시된 곳을 눌러 조사하십시오.</p>") +
           "</div>" +
           '<details class="notebook"' + (st.noteOpen ? " open" : "") + "><summary>단서 수첩 <span class=\"num\">" + found.length + "</span></summary>" +
             (found.length ? "<ul>" + found.map(function (f) {
               return "<li><small>" + esc(f.s.name) + ", " + TYPE[f.sp.type] +
-                (f.sp.type === "rumor" ? '<span class="tag-unverified">미확인 정보</span>' : "") + "</small>" + esc(f.sp.text) + "</li>";
+                (f.sp.type === "rumor" ? '<span class="tag-unverified">미확인 정보</span>' : "") + "</small>" + esc(f.sp.type === "sealed" ? f.sp.label + ": 봉인됨. 벙커 안에서 공개" : f.sp.text) + "</li>";
             }).join("") + "</ul>" : "<p>아직 적힌 것이 없습니다.</p>") +
           "</details>" +
           '<div class="term__act">' +

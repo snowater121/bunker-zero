@@ -38,7 +38,8 @@ window.SHOW = {
 
   // 용의자 4인과 각자의 탐색 공간.
   // spots 는 방 이미지에서 누를 수 있는 조사 지점입니다. x, y 는 이미지 왼쪽 위 기준 위치(%)입니다.
-  // type: "clue" 공개 단서, "rumor" 주민 소문(미확인 정보 라벨), "note" 분위기용 관찰.
+  // type: "sealed" 봉인된 증거물(내용을 밝히지 않음), "rumor" 주민 소문(미확인 정보 라벨), "note" 분위기용 관찰.
+  // 공연장에서 찾아야 할 핵심 단서의 내용은 사이트에 적지 않습니다. sealed 지점에는 위치 이름만 둡니다.
   // 지점은 방마다 몇 개든 추가할 수 있고, image 에 클로즈업 이미지 경로를 넣으면 함께 보여 줍니다.
   // 모든 문구는 임시이며 창작 파트 검수가 필요합니다.
   suspects: [
@@ -49,9 +50,9 @@ window.SHOW = {
       room: "긴급 의료실",
       photo: "images/suspect-1.jpg",
       roomPhoto: "images/room-1.jpg",
-      suspicion: "외부에서 감염병을 들여오고 의약품을 무단 반출했다는 의심을 받는다.",
+      suspicion: "벙커에 병을 들여온 사람으로 지목됐다.",
       spots: [
-        { x: 27, y: 38, type: "clue", label: "약품 캐비닛", text: "문 안쪽에 의약품 반출 경고문이 붙어 있다.", image: "images/clue-lee-1.jpg" },
+        { x: 27, y: 38, type: "sealed", label: "약품 캐비닛", text: "관제실이 봉인한 증거물입니다. 내용은 벙커 안에서 공개됩니다.", image: "images/sealed-lee.jpg" },
         { x: 69, y: 60, type: "rumor", label: "안쪽 침대", text: "밤마다 약품 상자를 들고 나가는 걸 봤다는 사람이 있다.", image: "images/clue-lee-2.jpg" },
         { x: 21, y: 78, type: "note", label: "처치 카트", text: "접힌 붕대와 빈 쟁반. 누군가 방금까지 쓰던 자리다.", image: "images/clue-lee-3.jpg" }
       ],
@@ -64,9 +65,9 @@ window.SHOW = {
       room: "생존 자원 배급창고",
       photo: "images/suspect-2.jpg",
       roomPhoto: "images/room-2.jpg",
-      suspicion: "외부 식량 기지에서 물자를 가져오겠다고 약속했지만 출정을 계속 미루고 있다.",
+      suspicion: "식량을 구해 오겠다던 약속을 아직 지키지 않았다.",
       spots: [
-        { x: 8, y: 80, type: "clue", label: "계산대 위 철제 상자", text: "취소 도장이 찍힌 출정 기록이 들어 있다.", image: "images/clue-baek-1.jpg" },
+        { x: 8, y: 80, type: "sealed", label: "계산대 위 철제 상자", text: "관제실이 봉인한 증거물입니다. 내용은 벙커 안에서 공개됩니다.", image: "images/sealed-baek.jpg" },
         { x: 59, y: 61, type: "rumor", label: "쌓인 자루", text: "식량을 따로 챙겨 두고 있다는 말이 돈다.", image: "images/clue-baek-2.jpg" },
         { x: 17, y: 35, type: "note", label: "통조림 선반", text: "통조림이 몇 개 남지 않았다. 선반 대부분이 비어 있다.", image: "images/clue-baek-3.jpg" }
       ],
@@ -79,9 +80,9 @@ window.SHOW = {
       room: "산소 공급실",
       photo: "images/suspect-3.jpg",
       roomPhoto: "images/room-3.jpg",
-      suspicion: "산소 코어에 접근할 수 있는 인물이며, 사고 현장에서 그의 공구가 발견됐다.",
+      suspicion: "산소 코어에 가장 가까이 있던 사람이다.",
       spots: [
-        { x: 67, y: 72, type: "clue", label: "밸브 아래 바닥", text: "사고 현장에서 강태식의 스패너가 발견된 자리다.", image: "images/clue-kang-1.jpg" },
+        { x: 67, y: 72, type: "sealed", label: "밸브 아래 바닥", text: "관제실이 봉인한 증거물입니다. 내용은 벙커 안에서 공개됩니다.", image: "images/sealed-kang.jpg" },
         { x: 21, y: 58, type: "rumor", label: "점검 계단", text: "사고 전날 밤 공급실에 혼자 있었다고들 한다.", image: "images/clue-kang-2.jpg" },
         { x: 66, y: 38, type: "note", label: "계기판", text: "바늘이 모두 낮은 쪽을 가리키고 있다.", image: "images/clue-kang-3.jpg" }
       ],
@@ -94,9 +95,9 @@ window.SHOW = {
       room: "임시 거주구역",
       photo: "images/suspect-4.jpg",
       roomPhoto: "images/room-4.jpg",
-      suspicion: "공동체에 기여하지 못한다는 비난을 받고, 소지품에서 파손된 퓨즈가 나왔다.",
+      suspicion: "벙커에 아무 보탬이 되지 않는다는 말을 듣는다.",
       spots: [
-        { x: 39, y: 76, type: "clue", label: "소지품 꾸러미", text: "꾸러미 안에서 파손된 퓨즈가 나왔다.", image: "images/clue-min-1.jpg" },
+        { x: 39, y: 76, type: "sealed", label: "소지품 꾸러미", text: "관제실이 봉인한 증거물입니다. 내용은 벙커 안에서 공개됩니다.", image: "images/sealed-min.jpg" },
         { x: 17, y: 80, type: "rumor", label: "양철 컵", text: "배급 줄에 서지도 않는데 굶는 걸 본 사람이 없다고 한다.", image: "images/clue-min-2.jpg" },
         { x: 30, y: 58, type: "note", label: "개어 놓은 옷", text: "옷 몇 벌과 담요가 전부다. 짐이 많지 않다.", image: "images/clue-min-3.jpg" }
       ],
@@ -128,7 +129,7 @@ window.SHOW = {
     },
     {
       q: "결말을 이야기해도 되나요?",
-      a: "결말은 다섯 개이고 회차마다 관객의 투표로 정해집니다. 다음 관객을 위해 결말을 공개하지 않겠다는 서약에 함께해 주세요."
+      a: "결말은 하나가 아니며 회차마다 관객의 투표로 정해집니다. 다음 관객을 위해 결말을 공개하지 않겠다는 서약에 함께해 주세요."
     },
     {
       q: "짐은 어디에 두나요?",

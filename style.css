@@ -434,6 +434,15 @@ a { color: inherit; text-underline-offset: 4px; }
   margin: 12px 0; border: 1px solid var(--line-2); background: #000;
 }
 
+/* 봉인된 증거물: 흐리게 가린 사진 위에 붉은 봉인 도장 */
+.finding__seal { position: relative; max-width: 420px; margin: 12px 0; }
+.finding__seal .finding__img { margin: 0; }
+.finding__seal span {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-8deg);
+  padding: 4px 22px 6px; border: 3px solid var(--red); color: var(--red);
+  font-family: var(--display); font-size: 2rem; letter-spacing: .3em; text-indent: .3em; line-height: 1.2;
+  background: rgba(15, 16, 14, .55);
+}
 .notebook { margin-top: 12px; border: 1px solid var(--line); }
 .notebook summary { padding: 13px 18px; font-weight: 700; cursor: pointer; }
 .notebook summary .num { margin-left: 6px; color: var(--ash); font-weight: 500; }
