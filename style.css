@@ -429,7 +429,10 @@ a { color: inherit; text-underline-offset: 4px; }
 .finding p + p { margin-top: 4px; }
 .finding__type { font-size: .85rem; color: var(--ash); }
 .finding__empty { color: var(--ash); }
-.finding img { margin: 10px 0; max-height: 260px; }
+.finding__img {
+  display: block; width: 100%; max-width: 420px; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
+  margin: 12px 0; border: 1px solid var(--line-2); background: #000;
+}
 
 .notebook { margin-top: 12px; border: 1px solid var(--line); }
 .notebook summary { padding: 13px 18px; font-weight: 700; cursor: pointer; }

@@ -51,9 +51,9 @@ window.SHOW = {
       roomPhoto: "images/room-1.jpg",
       suspicion: "외부에서 감염병을 들여오고 의약품을 무단 반출했다는 의심을 받는다.",
       spots: [
-        { x: 27, y: 38, type: "clue", label: "약품 캐비닛", text: "문 안쪽에 의약품 반출 경고문이 붙어 있다." },
-        { x: 69, y: 60, type: "rumor", label: "안쪽 침대", text: "밤마다 약품 상자를 들고 나가는 걸 봤다는 사람이 있다." },
-        { x: 21, y: 78, type: "note", label: "처치 카트", text: "접힌 붕대와 빈 쟁반. 누군가 방금까지 쓰던 자리다." }
+        { x: 27, y: 38, type: "clue", label: "약품 캐비닛", text: "문 안쪽에 의약품 반출 경고문이 붙어 있다.", image: "images/clue-lee-1.jpg" },
+        { x: 69, y: 60, type: "rumor", label: "안쪽 침대", text: "밤마다 약품 상자를 들고 나가는 걸 봤다는 사람이 있다.", image: "images/clue-lee-2.jpg" },
+        { x: 21, y: 78, type: "note", label: "처치 카트", text: "접힌 붕대와 빈 쟁반. 누군가 방금까지 쓰던 자리다.", image: "images/clue-lee-3.jpg" }
       ],
       votes: 312
     },
@@ -66,9 +66,9 @@ window.SHOW = {
       roomPhoto: "images/room-2.jpg",
       suspicion: "외부 식량 기지에서 물자를 가져오겠다고 약속했지만 출정을 계속 미루고 있다.",
       spots: [
-        { x: 8, y: 80, type: "clue", label: "계산대 위 철제 상자", text: "취소 도장이 찍힌 출정 기록이 들어 있다." },
-        { x: 59, y: 61, type: "rumor", label: "쌓인 자루", text: "식량을 따로 챙겨 두고 있다는 말이 돈다." },
-        { x: 17, y: 35, type: "note", label: "통조림 선반", text: "통조림이 몇 개 남지 않았다. 선반 대부분이 비어 있다." }
+        { x: 8, y: 80, type: "clue", label: "계산대 위 철제 상자", text: "취소 도장이 찍힌 출정 기록이 들어 있다.", image: "images/clue-baek-1.jpg" },
+        { x: 59, y: 61, type: "rumor", label: "쌓인 자루", text: "식량을 따로 챙겨 두고 있다는 말이 돈다.", image: "images/clue-baek-2.jpg" },
+        { x: 17, y: 35, type: "note", label: "통조림 선반", text: "통조림이 몇 개 남지 않았다. 선반 대부분이 비어 있다.", image: "images/clue-baek-3.jpg" }
       ],
       votes: 287
     },
@@ -81,9 +81,9 @@ window.SHOW = {
       roomPhoto: "images/room-3.jpg",
       suspicion: "산소 코어에 접근할 수 있는 인물이며, 사고 현장에서 그의 공구가 발견됐다.",
       spots: [
-        { x: 67, y: 72, type: "clue", label: "밸브 아래 바닥", text: "사고 현장에서 강태식의 스패너가 발견된 자리다." },
-        { x: 21, y: 58, type: "rumor", label: "점검 계단", text: "사고 전날 밤 공급실에 혼자 있었다고들 한다." },
-        { x: 66, y: 38, type: "note", label: "계기판", text: "바늘이 모두 낮은 쪽을 가리키고 있다." }
+        { x: 67, y: 72, type: "clue", label: "밸브 아래 바닥", text: "사고 현장에서 강태식의 스패너가 발견된 자리다.", image: "images/clue-kang-1.jpg" },
+        { x: 21, y: 58, type: "rumor", label: "점검 계단", text: "사고 전날 밤 공급실에 혼자 있었다고들 한다.", image: "images/clue-kang-2.jpg" },
+        { x: 66, y: 38, type: "note", label: "계기판", text: "바늘이 모두 낮은 쪽을 가리키고 있다.", image: "images/clue-kang-3.jpg" }
       ],
       votes: 341
     },
@@ -96,9 +96,9 @@ window.SHOW = {
       roomPhoto: "images/room-4.jpg",
       suspicion: "공동체에 기여하지 못한다는 비난을 받고, 소지품에서 파손된 퓨즈가 나왔다.",
       spots: [
-        { x: 39, y: 76, type: "clue", label: "소지품 꾸러미", text: "꾸러미 안에서 파손된 퓨즈가 나왔다." },
-        { x: 17, y: 80, type: "rumor", label: "양철 컵", text: "배급 줄에 서지도 않는데 굶는 걸 본 사람이 없다고 한다." },
-        { x: 30, y: 58, type: "note", label: "개어 놓은 옷", text: "옷 몇 벌과 담요가 전부다. 짐이 많지 않다." }
+        { x: 39, y: 76, type: "clue", label: "소지품 꾸러미", text: "꾸러미 안에서 파손된 퓨즈가 나왔다.", image: "images/clue-min-1.jpg" },
+        { x: 17, y: 80, type: "rumor", label: "양철 컵", text: "배급 줄에 서지도 않는데 굶는 걸 본 사람이 없다고 한다.", image: "images/clue-min-2.jpg" },
+        { x: 30, y: 58, type: "note", label: "개어 놓은 옷", text: "옷 몇 벌과 담요가 전부다. 짐이 많지 않다.", image: "images/clue-min-3.jpg" }
       ],
       votes: 264
     }

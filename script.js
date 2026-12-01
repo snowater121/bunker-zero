@@ -475,7 +475,7 @@
           '<div class="finding" role="status">' + (sel
             ? '<p class="finding__type">' + TYPE[sel.type] + (sel.type === "rumor" ? '<span class="tag-unverified">미확인 정보</span>' : "") + "</p>" +
               "<p><b>" + esc(sel.label) + "</b></p>" +
-              (sel.image ? '<img src="' + esc(sel.image) + '" alt="">' : "") +
+              (sel.image ? '<img class="finding__img" src="' + esc(sel.image) + '" width="960" height="720" alt="' + esc(sel.label) + ' 가까이 본 모습">' : "") +
               "<p>" + esc(sel.text) + "</p>"
             : '<p class="finding__empty">' + esc(s.room) + "입니다. 표시된 곳을 눌러 조사하십시오.</p>") +
           "</div>" +
