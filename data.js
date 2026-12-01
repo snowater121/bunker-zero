@@ -12,6 +12,9 @@ window.SHOW = {
   // 산소 표시기: 페이지 맨 위에서 start, 맨 아래에서 end
   oxygen: { start: 19.3, end: 17.6 },
 
+  // 심장 박동(bpm): 처음 열 때 rest 에서 start 까지 오르고, 페이지 맨 아래에서 end
+  heart: { rest: 72, start: 96, end: 124 },
+
   // 공연 정보. 미확정 항목은 null
   info: {
     period: null,          // 예: "2026.12.04 ~ 12.27"

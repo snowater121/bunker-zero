@@ -23,6 +23,7 @@
   --mono: "JetBrains Mono", "D2Coding", ui-monospace, Menlo, monospace;
 
   --bar-h: 56px;
+  --gauge-h: 40px;
   --pad: 20px;
   --max: 1120px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -39,7 +40,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--bar-h) + 20px);
+  scroll-padding-top: calc(var(--bar-h) + var(--gauge-h) + 20px);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -114,16 +115,57 @@ a { color: inherit; text-underline-offset: 4px; }
 .bar__nav a:hover { color: var(--bone); }
 .bar__o2 { margin-left: auto; display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
 .bar__o2-label { font-size: .78rem; color: var(--ash); }
-.bar__o2 .num { color: var(--red); font-weight: 700; font-size: 1.02rem; }
+.bar { --o2c: var(--red); }
+.bar.is-ok { --o2c: var(--green); }
+.bar.is-warn { --o2c: var(--amber); }
+.bar__o2 .num { color: var(--o2c); font-weight: 700; font-size: 1.02rem; transition: color .3s; }
+.bar.is-drop .bar__o2 .num { animation: o2-drop .5s var(--ease); }
+@keyframes o2-drop { from { color: var(--bone); } }
 .bar__book { display: none; }
-.bar__gauge { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--line); }
-.bar__gauge i { display: block; height: 100%; width: 19.3%; background: var(--red); transition: width .2s linear; }
+/* 상단 계측기: 아이콘 + 10칸 게이지 두 개 (산소 잔여량, 심장 박동) */
+.hud {
+  position: absolute; left: 0; right: 0; top: 100%; height: var(--gauge-h);
+  display: grid; grid-template-columns: 1fr; align-items: center;
+  padding-inline: var(--pad);
+  background: rgba(15, 16, 14, .93); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.meter { --mc: var(--o2c); display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--mc); transition: color .3s; }
+.meter svg { flex: none; width: 18px; height: 18px; }
+.meter__cells {
+  flex: 1; display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px;
+  padding: 4px; border: 1px solid var(--line-2);
+}
+.meter__cells i { height: 10px; background: currentColor; opacity: .16; transition: opacity .18s; }
+.meter__cells i.is-on { opacity: 1; }
+.meter__val { flex: none; min-width: 3.3em; text-align: right; font-size: .82rem; font-weight: 700; white-space: nowrap; }
+.meter__val small { margin-left: 3px; font-size: .68rem; font-weight: 500; color: var(--ash); }
+.meter--o2.is-drop .meter__val { animation: o2-drop .5s var(--ease); }
+/* 심장 박동: 작은 심전도 창. 폰은 상단 바 오른쪽, 넓은 화면은 오른쪽 아래에 고정 */
+.ecg {
+  position: fixed; z-index: 55; top: 0; right: var(--pad); height: var(--bar-h);
+  display: flex; align-items: center; gap: 8px;
+  color: var(--bone); transition: color .3s;
+}
+.ecg.is-high { color: var(--amber); }
+.ecg__trace { position: relative; display: block; width: 72px; height: 26px; }
+.ecg__trace canvas { display: block; width: 100%; height: 100%; }
+.ecg__dot {
+  position: absolute; left: -2.5px; top: -2.5px; width: 5px; height: 5px; border-radius: 50%;
+  background: currentColor; box-shadow: 0 0 6px 1px currentColor;
+}
+.ecg__val.is-beat { animation: ecg-beat .3s ease-out; }
+@keyframes ecg-beat { from { filter: brightness(1.6); transform: scale(1.08); } }
+@keyframes ecg-pop { from { opacity: 0; transform: translateY(12px); } }
+.ecg__val { font-size: .82rem; font-weight: 700; white-space: nowrap; }
+.ecg__val small { margin-left: 3px; font-size: .68rem; font-weight: 500; color: var(--ash); }
 
 /* 1. 히어로 */
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
+  margin-top: var(--gauge-h);
   display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
-  min-height: calc(100svh - var(--bar-h));
+  min-height: calc(100svh - var(--bar-h) - var(--gauge-h));
   padding: 32px var(--pad) 28px;
   background: #000;
 }
@@ -579,14 +621,30 @@ a { color: inherit; text-underline-offset: 4px; }
   :root { --pad: 44px; }
   body { font-size: 18px; }
 
+  :root { --gauge-h: 46px; }
+  .hud { grid-template-columns: minmax(0, 440px); }
+  .ecg {
+    top: auto; right: 24px; bottom: 24px; height: auto; gap: 14px;
+    padding: 12px 16px 12px 14px;
+    background: rgba(24, 26, 23, .94); border: 1px solid var(--line-2);
+    box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .8);
+    animation: ecg-pop .5s var(--ease) 1.2s backwards;
+  }
+  .ecg__trace { width: 150px; height: 44px; }
+  .ecg__val { font-size: 1rem; }
+  .meter { gap: 12px; }
+  .meter svg { width: 20px; height: 20px; }
+  .meter__cells { gap: 4px; padding: 5px; }
+  .meter__cells i { height: 12px; }
+  .meter__val { font-size: .9rem; }
   .bar__nav { display: flex; margin-left: 16px; }
-  .bar__book { display: inline-flex; }
+  .bar__book { display: inline-flex; margin-left: auto; }
   .dock { display: none; }
   .foot { padding-bottom: 64px; }
 
   .hero {
     justify-content: center; gap: 56px;
-    min-height: calc(100svh - var(--bar-h));
+    min-height: calc(100svh - var(--bar-h) - var(--gauge-h));
     padding: 64px max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad)));
   }
   .hero__img img { object-position: right center; transform: none; }
@@ -655,7 +713,9 @@ a { color: inherit; text-underline-offset: 4px; }
   .dock { transition: none; }
   .hero__img img, .hero__text,
   .sheet--file, .term__body, .scene .scene__inner, .finding, .tally__fill, .modal[open] { animation: none !important; }
-  .reel__slide > img, .rooms img, .spot::before, .bar__gauge i, .btn, .faq summary::after { transition: none; }
+  .reel__slide > img, .rooms img, .spot::before, .bar__gauge i, .bar__o2 .num, .btn, .faq summary::after { transition: none; }
+  .meter--o2.is-drop .meter__val, .ecg, .ecg__val.is-beat { animation: none; }
+  .meter, .meter__cells i { transition: none; }
   .faq details::details-content { transition: none; }
 }
 
@@ -715,7 +775,9 @@ a { color: inherit; text-underline-offset: 4px; }
 @media (max-width: 359px) {
   :root { --pad: 18px; }
   .hero__cta { grid-template-columns: 1fr; }
-  .bar__o2-label { display: none; }
+  .meter { gap: 6px; }
+  .ecg__trace { width: 52px; }
+  .ecg__val small { display: none; }
 }
 
 /* 태블릿과 가로로 든 폰: 메뉴를 접고 여백을 줄임 */

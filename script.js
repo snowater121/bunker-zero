@@ -38,25 +38,161 @@
     if (!v) el.classList.add("is-tbd");
   });
 
-  /* 산소 표시기: 페이지를 내릴수록 조금씩 낮아짐 */
-  (function oxygen() {
-    var nums = $$("[data-o2]");
-    var bar = $("[data-o2-bar]");
-    var ticking = false;
-    function update() {
-      ticking = false;
+  /* 상단 계측기: 산소 잔여량과 심장 박동
+     - 처음 열면 산소는 100%에서 현재 수치까지 떨어지고, 심박은 안정 상태에서 올라감
+     - 이후에는 페이지를 내릴수록 산소가 줄고 심박이 빨라짐 */
+  (function vitals() {
+    var bar = $(".bar");
+    var o2 = $("[data-meter-o2]");
+    var hr = $("[data-meter-hr]");
+    if (!bar || !o2 || !hr) return;
+    var H = S.heart || { rest: 72, start: 96, end: 124 };
+    var o2Num = $$("[data-o2]"), hrNum = $("[data-hr]", hr);
+    var o2Cells = $$(".meter__cells i", o2), hrCells = $$(".meter__cells i", hr);
+    var lastO2 = null, lastHr = null, dropTimer;
+
+    function progress() {
       var max = document.documentElement.scrollHeight - window.innerHeight;
-      var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      var v = S.oxygen.start - (S.oxygen.start - S.oxygen.end) * p;
-      var text = v.toFixed(1);
-      nums.forEach(function (n) { n.textContent = text; });
-      if (bar) bar.style.width = v + "%";
+      return max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
     }
-    if (reduceMotion) return; // 움직임 줄이기: 19.3%로 고정
+    function light(cells, n) {
+      cells.forEach(function (c, i) { c.classList.toggle("is-on", i < n); });
+    }
+    function paint(v, bpm, flash) {
+      // 산소: 한 칸이 10%
+      bar.classList.toggle("is-ok", v > 30);
+      bar.classList.toggle("is-warn", v <= 30 && v > 20);
+      light(o2Cells, Math.max(1, Math.ceil(v / 10)));
+      var t = v.toFixed(1);
+      if (t !== lastO2) {
+        var dropped = lastO2 !== null && parseFloat(t) < parseFloat(lastO2);
+        lastO2 = t;
+        o2Num.forEach(function (n) { n.textContent = t; });
+        if (flash && dropped) {
+          o2.classList.remove("is-drop");
+          void o2.offsetWidth; // 애니메이션 다시 시작
+          o2.classList.add("is-drop");
+          clearTimeout(dropTimer);
+          dropTimer = setTimeout(function () { o2.classList.remove("is-drop"); }, 500);
+        }
+      }
+      // 심박: 50~160bpm 을 10칸으로
+      var b = Math.round(bpm);
+      if (b !== lastHr) {
+        lastHr = b;
+        hrNum.textContent = b;
+        light(hrCells, Math.max(1, Math.min(10, Math.round((b - 50) / 11))));
+        hr.classList.toggle("is-high", b >= 100);
+        hr.setAttribute("data-bpm", b);
+      }
+    }
+    function targets() {
+      var p = progress();
+      return [S.oxygen.start - (S.oxygen.start - S.oxygen.end) * p, H.start + (H.end - H.start) * p];
+    }
+
+    if (reduceMotion) { paint(S.oxygen.start, H.start, false); return; } // 움직임 줄이기: 고정
+
+    var intro = true, ticking = false;
     window.addEventListener("scroll", function () {
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      if (intro || ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; var t = targets(); paint(t[0], t[1], true); });
     }, { passive: true });
-    update();
+
+    var DURATION = 2600, DELAY = 350, t0 = null;
+    paint(100, H.rest, false);
+    function step(now) {
+      if (t0 === null) t0 = now + DELAY;
+      var k = Math.min(1, Math.max(0, (now - t0) / DURATION));
+      var eased = 1 - Math.pow(1 - k, 3);
+      var t = targets();
+      paint(100 - (100 - t[0]) * eased, H.rest + (t[1] - H.rest) * eased, false);
+      if (k < 1) { requestAnimationFrame(step); return; }
+      intro = false;
+      paint(t[0], t[1], false);
+    }
+    requestAnimationFrame(step);
+  })();
+
+  /* 심전도: 실제 모니터처럼 밝은 점이 왼쪽에서 오른쪽으로 지나가며 파형을 그림.
+     지나가는 속도는 일정하고, 심박이 빨라지면 봉우리 사이가 좁아짐 */
+  (function ecg() {
+    var box = $("[data-meter-hr]");
+    var canvas = $("[data-ecg]");
+    if (!box || !canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext("2d");
+    var dot = $(".ecg__dot", box);
+    var val = $(".ecg__val", box);
+    var W = 0, H = 0, dpr = 1;
+
+    // 한 박동의 모양: P파, QRS, T파
+    function g(x, m, sd) { return Math.exp(-((x - m) * (x - m)) / (2 * sd * sd)); }
+    function wave(ph) {
+      return 0.12 * g(ph, 0.16, 0.025) - 0.14 * g(ph, 0.262, 0.008) + g(ph, 0.295, 0.011) -
+        0.32 * g(ph, 0.328, 0.011) + 0.22 * g(ph, 0.5, 0.04);
+    }
+    function yOf(ph) { return H * 0.66 - wave(ph) * H * 0.56; }
+    function bpm() { return parseInt(box.getAttribute("data-bpm"), 10) || 96; }
+    function size() {
+      var r = canvas.getBoundingClientRect();
+      dpr = window.devicePixelRatio || 1;
+      W = r.width; H = r.height;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineWidth = 1.6; ctx.lineJoin = "round"; ctx.lineCap = "round";
+    }
+    function color() { return getComputedStyle(box).color; }
+
+    size();
+    if (!W) return;
+
+    if (reduceMotion) { // 움직임 줄이기: 멈춘 파형 한 장
+      ctx.strokeStyle = color();
+      ctx.beginPath();
+      for (var i = 0; i <= W; i++) {
+        var py = yOf(((i / W) * 2.2) % 1);
+        if (i) ctx.lineTo(i, py); else ctx.moveTo(i, py);
+      }
+      ctx.stroke();
+      dot.style.display = "none";
+      return;
+    }
+
+    var x = 0, phase = 0, last = null, lastY = yOf(0), peaked = false, stroke = color();
+    function frame(now) {
+      if (last === null) last = now;
+      var dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      var speed = W / 1.6; // 화면 한 번을 1.6초에 지나감
+      var steps = Math.max(1, Math.ceil(dt * speed));
+      for (var i = 0; i < steps; i++) {
+        var nx = x + (dt * speed) / steps;
+        phase += (dt / steps) * (bpm() / 60);
+        if (phase >= 1) { phase -= 1; peaked = false; stroke = color(); }
+        var ny = yOf(phase);
+        if (nx >= W) { nx = 0; x = 0; lastY = ny; }
+        // 점 바로 앞의 이전 파형을 지움
+        var gap = Math.max(8, W * 0.12);
+        ctx.clearRect(nx, 0, gap, H);
+        if (nx + gap > W) ctx.clearRect(0, 0, nx + gap - W, H);
+        ctx.strokeStyle = stroke;
+        ctx.beginPath(); ctx.moveTo(x, lastY); ctx.lineTo(nx, ny); ctx.stroke();
+        x = nx; lastY = ny;
+        // 봉우리(R파)에서 수치가 한 번 반짝임
+        if (!peaked && phase > 0.295) {
+          peaked = true;
+          val.classList.remove("is-beat");
+          void val.offsetWidth;
+          val.classList.add("is-beat");
+        }
+      }
+      dot.style.transform = "translate(" + x.toFixed(1) + "px," + lastY.toFixed(1) + "px)";
+      requestAnimationFrame(frame);
+    }
+    window.addEventListener("resize", function () { size(); x = 0; lastY = yOf(phase); });
+    requestAnimationFrame(frame);
   })();
 
   /* 5. 네 개 공간 */
