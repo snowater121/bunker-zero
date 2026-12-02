@@ -160,6 +160,41 @@ a { color: inherit; text-underline-offset: 4px; }
 .ecg__val { font-size: .82rem; font-weight: 700; white-space: nowrap; }
 .ecg__val small { margin-left: 3px; font-size: .68rem; font-weight: 500; color: var(--ash); }
 
+/* 연기: 화면 전체에 고정된 두 겹의 연기 무늬가 서로 다른 방향으로 천천히 흐름.
+   무늬는 한 번만 그려지고 위치만 옮기므로 가볍게 움직임. 누르기에는 영향 없음 */
+.smoke {
+  position: fixed; inset: 0; z-index: 45; overflow: hidden; pointer-events: none;
+  mix-blend-mode: screen; opacity: .1;
+  animation: smoke-burst 11s linear backwards;
+}
+/* 처음 한 번: 양쪽 벽 분사구에서 뿜어져 나오는 소독 연무 (script.js 의 jets 가 그림) */
+.jets {
+  position: fixed; inset: 0; z-index: 46; width: 100%; height: 100%;
+  pointer-events: none; mix-blend-mode: screen;
+}
+.smoke i { position: absolute; will-change: transform; }
+.smoke i:first-child {
+  left: -900px; top: -900px; right: 0; bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.009' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .89 0 0 0 0 .87 0 0 0 0 .82 2.1 0 0 0 -.78'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E") 0 0 / 900px 900px;
+  animation: smoke-a 80s linear infinite;
+}
+.smoke i:last-child {
+  left: 0; top: -640px; right: -640px; bottom: 0; opacity: .7;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.014' numOctaves='4' seed='23' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .89 0 0 0 0 .87 0 0 0 0 .82 2.1 0 0 0 -.78'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E") 0 0 / 640px 640px;
+  animation: smoke-b 55s linear infinite;
+}
+@keyframes smoke-a { to { transform: translate(900px, 900px); } }
+@keyframes smoke-b { to { transform: translate(-640px, 640px); } }
+@keyframes smoke-burst {
+  0% { opacity: 0; }
+  8% { opacity: .35; }
+  20% { opacity: .9; }
+  32% { opacity: .8; }
+  55% { opacity: .4; }
+  78% { opacity: .2; }
+  100% { opacity: .1; }
+}
+
 /* 1. 히어로 */
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
@@ -721,6 +756,7 @@ a { color: inherit; text-underline-offset: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .smoke, .smoke i { animation: none; }
   html { scroll-behavior: auto; }
   .dock { transition: none; }
   .hero__img img, .hero__text,

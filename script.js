@@ -195,6 +195,92 @@
     requestAnimationFrame(frame);
   })();
 
+  /* 입장 연무: 처음 열 때 양쪽 벽의 분사구에서 소독 연무가 세게 뿜어져 나옴.
+     연기 알갱이는 빠르게 튀어나와 곧 느려지고, 커지면서 흩어짐. 끝나면 캔버스를 치움 */
+  (function jets() {
+    if (reduceMotion) return;
+    var canvas = document.createElement("canvas");
+    if (!canvas.getContext) return;
+    canvas.className = "jets";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.appendChild(canvas);
+    var ctx = canvas.getContext("2d");
+    var SCALE = 0.5; // 연기는 흐릿하므로 절반 해상도로 그려 가볍게
+    var W = 0, H = 0;
+    function size() {
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = Math.round(W * SCALE); canvas.height = Math.round(H * SCALE);
+      ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+    }
+    size();
+    window.addEventListener("resize", size);
+
+    // 부드러운 연기 한 덩이
+    var puff = document.createElement("canvas");
+    puff.width = puff.height = 128;
+    var pc = puff.getContext("2d");
+    var gr = pc.createRadialGradient(64, 64, 0, 64, 64, 64);
+    gr.addColorStop(0, "rgba(228,223,210,.55)");
+    gr.addColorStop(0.45, "rgba(228,223,210,.2)");
+    gr.addColorStop(1, "rgba(228,223,210,0)");
+    pc.fillStyle = gr; pc.fillRect(0, 0, 128, 128);
+
+    // 분사구: 왼쪽 벽 3개, 오른쪽 벽 2개. 서로 조금씩 늦게 터짐
+    var NOZZLES = [
+      { side: -1, y: 0.24, delay: 0 }, { side: 1, y: 0.4, delay: 0.12 },
+      { side: -1, y: 0.58, delay: 0.2 }, { side: 1, y: 0.74, delay: 0.3 },
+      { side: -1, y: 0.88, delay: 0.38 }
+    ];
+    var SPRAY = 1.5; // 분사 시간(초)
+    var parts = [], t = 0, last = null;
+
+    function emit(n, strength, count) {
+      var speed = Math.max(900, W * 1.25) * strength;
+      for (var k = 0; k < count; k++) {
+        var a = (Math.random() - 0.5) * 0.34; // 퍼지는 각도
+        var v = speed * (0.55 + Math.random() * 0.6);
+        parts.push({
+          x: n.side < 0 ? -10 : W + 10, y: n.y * H + (Math.random() - 0.5) * 14,
+          vx: -n.side * Math.cos(a) * v, vy: Math.sin(a) * v,
+          r: 10 + Math.random() * 14, grow: 70 + Math.random() * 90,
+          age: 0, life: 2.2 + Math.random() * 1.8, a: 0.3 + Math.random() * 0.25
+        });
+      }
+    }
+    function frame(now) {
+      if (last === null) last = now;
+      var dt = Math.min(0.05, (now - last) / 1000);
+      last = now; t += dt;
+      NOZZLES.forEach(function (n) {
+        var lt = t - n.delay;
+        if (lt < 0 || lt > SPRAY) return;
+        n.acc = (n.acc || 0) + dt * 55; // 초당 55덩이, 화면 주사율과 무관
+        var c = Math.floor(n.acc); n.acc -= c;
+        if (c) emit(n, lt < 0.25 ? 1.15 : 1 - 0.35 * (lt / SPRAY), c); // 처음에 가장 세게
+      });
+      ctx.clearRect(0, 0, W, H);
+      var drag = Math.exp(-2.6 * dt);
+      for (var i = parts.length - 1; i >= 0; i--) {
+        var p = parts[i];
+        p.age += dt;
+        if (p.age >= p.life) { parts.splice(i, 1); continue; }
+        p.vx *= drag; p.vy = p.vy * drag - 14 * dt; // 느려지면서 살짝 떠오름
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        p.r += p.grow * dt;
+        var k = p.age / p.life;
+        ctx.globalAlpha = p.a * (k < 0.08 ? k / 0.08 : Math.pow(1 - k, 1.7));
+        ctx.drawImage(puff, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+      }
+      if (t > SPRAY + 0.5 && !parts.length) { // 끝: 정리
+        window.removeEventListener("resize", size);
+        canvas.remove();
+        return;
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+
   /* 5. 네 개 공간 */
   var rooms = $("[data-rooms]");
   if (rooms) {
