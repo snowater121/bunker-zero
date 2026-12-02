@@ -556,17 +556,10 @@
                 ' style="left:' + sp.x + "%;top:" + sp.y + '%" aria-pressed="' + (st.sel === k) + '"' +
                 ' aria-label="' + esc(sp.label) + " 조사" + (st.found[k] ? " (조사함)" : "") + '"></button>';
             }).join("") +
+            (sel ? popHTML(sel, true) : "") +
           "</div></div>" +
           '<p class="scene__swipe">화면을 좌우로 밀어 방을 둘러볼 수 있습니다.</p>' +
-          '<div class="finding" role="status">' + (sel
-            ? '<p class="finding__type">' + TYPE[sel.type] + (sel.type === "rumor" ? '<span class="tag-unverified">미확인 정보</span>' : "") + "</p>" +
-              "<p><b>" + esc(sel.label) + "</b></p>" +
-              (sel.image ? (sel.type === "sealed"
-                ? '<p class="finding__seal"><img class="finding__img" src="' + esc(sel.image) + '" width="960" height="720" alt="흐리게 가려진 증거물"><span aria-hidden="true">봉인</span></p>'
-                : '<img class="finding__img" src="' + esc(sel.image) + '" width="960" height="720" alt="' + esc(sel.label) + ' 가까이 본 모습">') : "") +
-              "<p>" + esc(sel.text) + "</p>"
-            : '<p class="finding__empty">' + esc(s.room) + "입니다. 표시된 곳을 눌러 조사하십시오.</p>") +
-          "</div>" +
+          '<p class="scene__hint">' + esc(s.room) + "입니다. 표시된 곳에 마우스를 올리면 내용이 보이고, 누르면 고정됩니다.</p>" +
           '<details class="notebook"' + (st.noteOpen ? " open" : "") + "><summary>단서 수첩 <span class=\"num\">" + found.length + "</span></summary>" +
             (found.length ? "<ul>" + found.map(function (f) {
               return "<li><small>" + esc(f.s.name) + ", " + TYPE[f.sp.type] +
@@ -669,6 +662,85 @@
       setTimeout(function () { r.classList.remove("is-press"); }, 220);
     }
 
+    var TYPE_NAME = { sealed: "봉인된 증거물", clue: "공개 단서", rumor: "주민 소문", note: "관찰" };
+    // 조사 팝업. pinned: 눌러서 고정한 것(닫기 버튼 있음). 아니면 손가락을 올렸을 때만 보이는 미리보기
+    function popHTML(sp, pinned) {
+      return '<div class="pop' + (pinned ? "" : " is-peek") + '"' + (pinned ? ' role="status" data-pop' : ' data-peek aria-hidden="true"') + ">" +
+        (pinned ? '<button class="pop__x" type="button" data-act="close-spot" aria-label="조사 내용 닫기"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>' : "") +
+        (sp.image ? (sp.type === "sealed"
+          ? '<p class="finding__seal"><img class="finding__img" src="' + esc(sp.image) + '" width="960" height="720" alt="흐리게 가려진 증거물"><span aria-hidden="true">봉인</span></p>'
+          : '<img class="finding__img" src="' + esc(sp.image) + '" width="960" height="720" alt="' + esc(sp.label) + ' 가까이 본 모습">') : "") +
+        '<div class="pop__body">' +
+          '<p class="finding__type">' + TYPE_NAME[sp.type] + (sp.type === "rumor" ? '<span class="tag-unverified">미확인 정보</span>' : "") + "</p>" +
+          '<p class="pop__label"><b>' + esc(sp.label) + "</b></p>" +
+          "<p>" + esc(sp.text) + "</p>" +
+          (pinned ? "" : '<p class="pop__tip">누르면 고정됩니다</p>') +
+        "</div></div>";
+    }
+
+    // 조사 팝업을 누른 지점 바로 옆에 놓음. 방 사진 밖으로 나가지 않게 맞춤.
+    // 넓은 화면: 지점의 오른쪽(자리가 없으면 왼쪽). 좁은 화면: 지점의 아래(자리가 없으면 위), 가로형 배치
+    function placePop(pop, key) {
+      var scene = $(".scene", root);
+      if (!pop || !pop.nodeType) { pop = $("[data-pop]", root); key = st.sel; }
+      if (!scene || !pop || !key) return;
+      var inner = $(".scene__inner", root);
+      var spot = $('[data-act="spot"][data-k="' + key + '"]', root);
+      if (!spot) return;
+      var vw = scene.clientWidth, H = inner.offsetHeight, sl = scene.scrollLeft;
+      var compact = vw < 620;
+      pop.classList.toggle("is-compact", compact);
+      pop.style.width = compact ? Math.min(340, vw - 16) + "px" : "";
+      var sx = spot.offsetLeft + spot.offsetWidth / 2, sy = spot.offsetTop + spot.offsetHeight / 2;
+      var pw = pop.offsetWidth, ph = pop.offsetHeight, gap = 24, left, top;
+      function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+      if (!compact) {
+        left = sx + gap + pw <= sl + vw - 8 ? sx + gap : sx - gap - pw;
+        left = clamp(left, sl + 8, sl + vw - pw - 8);
+        top = clamp(sy - ph / 2, 8, H - ph - 8);
+      } else {
+        left = clamp(sx - pw / 2, sl + 8, sl + vw - pw - 8);
+        top = sy + gap + ph <= H - 6 ? sy + gap : sy - gap - ph;
+        top = clamp(top, 6, Math.max(6, H - ph - 6));
+      }
+      pop.style.left = Math.round(left) + "px";
+      pop.style.top = Math.round(top) + "px";
+    }
+    window.addEventListener("resize", function () { placePop(); });
+
+    // 미리보기: 마우스를 지점에 올리면 뜨고, 벗어나면 사라짐. 고정된 팝업이 있으면 그동안만 가려 둠
+    function unpeek() {
+      var pk = $("[data-peek]", root), inner = $(".scene__inner", root);
+      if (pk) pk.remove();
+      if (inner) inner.classList.remove("is-peeking");
+    }
+    root.addEventListener("pointerover", function (e) {
+      if (e.pointerType !== "mouse") return;
+      var b = e.target.closest('[data-act="spot"]');
+      if (!b) return;
+      var k = b.getAttribute("data-k");
+      if (k === st.sel) return;
+      unpeek();
+      var inner = $(".scene__inner", root), parts = k.split(":");
+      var sp = byId(parts[0]).spots[+parts[1]];
+      inner.insertAdjacentHTML("beforeend", popHTML(sp, false));
+      inner.classList.add("is-peeking");
+      placePop($("[data-peek]", root), k);
+    });
+    root.addEventListener("pointerout", function (e) {
+      if (e.target.closest('[data-act="spot"]')) unpeek();
+    });
+    function closeSpot() {
+      if (!st.sel) return;
+      keepNote();
+      var k = st.sel, scene = $(".scene", root), left = scene ? scene.scrollLeft : 0;
+      st.sel = null;
+      render({ focus: '[data-act="spot"][data-k="' + k + '"]', keepScroll: true });
+      scene = $(".scene", root);
+      if (scene) scene.scrollLeft = left;
+    }
+    root.addEventListener("keydown", function (e) { if (e.key === "Escape" && st.sel) closeSpot(); });
+
     function keepNote() { var n = $(".notebook", root); if (n) st.noteOpen = n.open; }
 
     root.addEventListener("click", function (e) {
@@ -690,6 +762,7 @@
       else if (act === "spot") {
         keepNote();
         var k = b.getAttribute("data-k");
+        if (st.sel === k) { closeSpot(); return; }
         var scene = $(".scene", root);
         var left = scene ? scene.scrollLeft : 0;
         var firstInRoom = !byId(st.room).spots.some(function (sp, i) { return st.found[st.room + ":" + i]; });
@@ -699,9 +772,11 @@
         render({ focus: '[data-act="spot"][data-k="' + k + '"]', keepScroll: true });
         scene = $(".scene", root);
         if (scene) scene.scrollLeft = left;
-        var fd = $(".finding", root);
+        placePop();
+        var fd = $("[data-pop]", root);
         if (fd && !reduceMotion) fd.classList.add("is-new");
       }
+      else if (act === "close-spot") closeSpot();
       else if (act === "to-ballot") { st.pick = null; st.confirming = false; go(3); }
       else if (act === "back") go(2);
       else if (act === "cast") { st.confirming = true; render({ focus: '[data-act="confirm"]', keepScroll: true }); pressFlash(); }
